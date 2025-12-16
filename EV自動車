@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2030年 自動車産業におけるEVシフトの戦略的提言</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & BASE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --bg-color: #121212;       /* 黒系背景 */
+            --text-color: #D4AF37;     /* 金色テキスト (Metallic Gold) */
+            --accent-dark: #2C2C2C;    /* ダークグレーアクセント */
+            --box-bg: #1E1E1E;         /* ボックス背景 (視認性のためDark Grayに変更) */
+            --border-color: #444444;   /* 境界線 */
+            --highlight: #FFFFFF;      /* 強調用ホワイト (金を引き立てる) */
+        }
+
+        body {
+            background-color: #000000;
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            gap: 40px;
+        }
+
+        /* --- SLIDE CONTAINER --- */
+        .slide {
+            width: 1280px;
+            height: 720px;
+            background-color: var(--bg-color);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1); /* 金色の微かな光彩 */
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #333;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 { font-size: 24px; font-weight: 700; margin-bottom: 5px; color: var(--text-color); letter-spacing: 0.05em; }
+        h2 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--text-color); }
+        h3 { font-size: 14px; font-weight: 700; color: #E5C568; margin-bottom: 5px; border-bottom: 1px solid var(--border-color); padding-bottom: 3px; display: inline-block;}
+        
+        p, li { font-size: 13px; line-height: 1.7; color: #E0E0E0; font-weight: 300; } /* 本文は読みやすさのため白に近いグレー */
+        strong { color: var(--text-color); font-weight: 700; }
+        
+        ul { list-style-type: none; padding-left: 0; }
+        li { position: relative; padding-left: 15px; margin-bottom: 6px; }
+        li::before {
+            content: "◆"; /* 四角いブレット */
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--text-color);
+            font-size: 10px;
+        }
+
+        /* --- HEADER SECTION --- */
+        .header-section {
+            border-bottom: 1px solid var(--text-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        .header-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .governing-message {
+            font-size: 16px;
+            font-weight: 400;
+            color: #FFFFFF;
+            background-color: var(--accent-dark);
+            padding: 12px 20px;
+            border-left: 4px solid var(--text-color);
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* --- COMMON UTILS --- */
+        .box-container {
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            height: 100%;
+            background-color: var(--box-bg);
+            border-radius: 2px;
+        }
+        .box-title {
+            color: var(--text-color);
+            font-size: 15px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Arrows */
+        .arrow-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            font-size: 40px;
+            font-weight: 300;
+        }
+
+        /* --- SLIDE 1: Executive Summary --- */
+        .s1-grid {
+            display: grid;
+            grid-template-columns: 1fr 80px 1fr;
+            gap: 20px;
+            height: 100%;
+        }
+        .s1-gap {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-left: 1px dashed var(--border-color);
+            border-right: 1px dashed var(--border-color);
+        }
+        .s1-gap-text { font-size: 12px; color: var(--text-color); margin-top: 5px; text-align: center; font-weight: bold; }
+
+        /* --- SLIDE 2: Logical Steps --- */
+        .s2-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            height: 100%;
+        }
+        .s2-box {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+            height: 100%;
+            background-color: var(--box-bg);
+        }
+        .s2-header {
+            background-color: #333;
+            color: var(--text-color);
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--text-color);
+        }
+        .s2-content { padding: 15px; flex-grow: 1; }
+        .s2-footer {
+            background-color: #000;
+            padding: 10px;
+            font-size: 11px;
+            color: #aaa;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        /* --- SLIDE 3: Roadmap Matrix --- */
+        .s3-table {
+            width: 100%;
+            height: 100%;
+            border-collapse: collapse;
+        }
+        .s3-table th, .s3-table td {
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            vertical-align: top;
+        }
+        .s3-table th {
+            background-color: #222;
+            color: var(--text-color);
+            font-weight: 700;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+        }
+        .s3-header-col {
+            background-color: #1a1a1a;
+            color: var(--text-color);
+            font-weight: 700;
+            text-align: center;
+            vertical-align: middle !important;
+            width: 12%;
+        }
+
+        /* --- SLIDE 4: Action Plan --- */
+        .s4-grid {
+            display: grid;
+            grid-template-columns: 1fr 30px 1.5fr;
+            gap: 0;
+            height: 100%;
+        }
+        .s4-left {
+            background-color: #181818;
+            border: 1px solid var(--text-color);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .s4-arrow {
+            position: relative;
+            width: 0; 
+            height: 0; 
+            border-top: 250px solid transparent;
+            border-bottom: 250px solid transparent;
+            border-left: 30px solid var(--text-color);
+            align-self: center;
+        }
+        /* Custom Chevron for separation */
+        .chevron-separator {
+            background: var(--text-color);
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+            width: 100%;
+            height: 100%;
+        }
+
+        .s4-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-left: 20px;
+        }
+        .s4-action-box {
+            border: 1px solid var(--border-color);
+            background-color: var(--box-bg);
+            flex: 1;
+            padding: 20px;
+        }
+        .s4-tag {
+            background-color: var(--text-color);
+            color: #000;
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ================= SLIDE 1 ================= -->
+    <div class="slide">
+        <div class="header-section">
+            <div class="header-title">1. エグゼクティブ・サマリー (要約)</div>
+            <div class="governing-message">
+                産業構造の不可逆的変化：ハードウェア製造から「ソフトウェア起点のモビリティエコシステム」への非連続な転換が唯一の生存戦略である。
+            </div>
+        </div>
+
+        <div class="s1-grid">
+            <!-- AS-IS -->
+            <div class="box-container">
+                <div class="box-title">現状 (AS-IS)：構造的劣位とシェア剥落</div>
+                <div style="margin-bottom: 15px;">
+                    <h3>収益モデルの崩壊</h3>
+                    <p>ICE（内燃機関）の利益率低下と、環境規制（Euro 7等）対応コストの増大による二重苦に直面。</p>
+                </div>
+                <div>
+                    <h3>競争力の欠如</h3>
+                    <p>バッテリーサプライチェーンの未整備およびSDV（Software Defined Vehicle）開発における周回遅れが顕著。</p>
+                </div>
+            </div>
+
+            <!-- Arrow -->
+            <div class="s1-gap">
+                <div style="font-size: 30px; color: var(--text-color);">▶</div>
+                <div class="s1-gap-text">ギャップ<br>解消</div>
+            </div>
+
+            <!-- TO-BE -->
+            <div class="box-container" style="border: 1px solid var(--text-color);">
+                <div class="box-title">あるべき姿 (TO-BE)：垂直統合型PF</div>
+                <div style="margin-bottom: 15px;">
+                    <h3>提供価値の転換</h3>
+                    <p>「売り切り型」から、OTAによる機能アップデートを前提とした「リカーリング型」収益モデルへ移行。</p>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <h3>コア技術の掌握</h3>
+                    <p>独自OSによる顧客接点の独占と、バッテリーセル生産の内製化によるコストコントロール。</p>
+                </div>
+                <div style="border-top: 1px dashed #555; padding-top: 10px;">
+                    <strong style="font-size: 14px;">目指すべき姿 (2030):</strong>
+                    <p>EV販売比率 50%超 / 営業利益率 10%</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 2 ================= -->
+    <div class="slide">
+        <div class="header-section">
+            <div class="header-title">2. 変革に向けた論理的ステップ</div>
+            <div class="governing-message">
+                対症療法を排し、構造的課題を抜本解決するための4つの論理ステップ。
+            </div>
+        </div>
+
+        <div class="s2-grid">
+            <!-- Step 1 -->
+            <div class="s2-box">
+                <div class="s2-header">1. 現状分析<br>(Fact Finding)</div>
+                <div class="s2-content">
+                    <ul>
+                        <li>市場環境・規制動向の定量的評価</li>
+                        <li>競合ベンチマーク（Tesla, BYD）とのGAP分析</li>
+                        <li>内部リソース（技術・資金）の棚卸し</li>
+                    </ul>
+                </div>
+                <div class="s2-footer">成果物: 撤退領域の特定</div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="s2-box">
+                <div class="s2-header">2. 課題の深掘り<br>(Root Cause Analysis)</div>
+                <div class="s2-content">
+                    <ul>
+                        <li>開発スピード遅延の真因（意思決定プロセス）</li>
+                        <li>高コスト体質の解明（サプライヤー構造の硬直性）</li>
+                        <li>組織サイロ化の弊害</li>
+                    </ul>
+                </div>
+                <div class="s2-footer">成果物: 核心的課題の特定</div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="s2-box">
+                <div class="s2-header">3. 解決策の立案<br>(Strategic Planning)</div>
+                <div class="s2-content">
+                    <ul>
+                        <li>EV専用プラットフォームへの刷新</li>
+                        <li>ソフトウェアファースト組織への改編</li>
+                        <li>アライアンス戦略（Battery/OS）の策定</li>
+                    </ul>
+                </div>
+                <div class="s2-footer">成果物: 勝ち筋の設計</div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="s2-box">
+                <div class="s2-header">4. 実行計画<br>(Execution Roadmap)</div>
+                <div class="s2-content">
+                    <ul>
+                        <li>リソース配分計画（ヒト・カネ）</li>
+                        <li>KPI設定とモニタリング体制</li>
+                        <li>ガバナンス強化</li>
+                    </ul>
+                </div>
+                <div class="s2-footer">成果物: 具体的なマイルストーン</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 3 ================= -->
+    <div class="slide">
+        <div class="header-section">
+            <div class="header-title">3. 戦略ロードマップ</div>
+            <div class="governing-message">
+                時間軸に応じたリソース配分の最適化：「既存事業のキャッシュ」を「未来の競争力」へ転換する。
+            </div>
+        </div>
+
+        <table class="s3-table">
+            <thead>
+                <tr>
+                    <th width="12%">フェーズ</th>
+                    <th width="30%">核心的課題 (Core Issue)</th>
+                    <th width="30%">戦略的施策 (Initiative)</th>
+                    <th>期待効果 (Implication)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="s3-header-col">短期<br><span style="font-size:10px; font-weight:normal;">~2026<br>生存 (Survival)</span></td>
+                    <td>
+                        <strong>開発投資負荷によるCF悪化</strong><br>
+                        既存事業の収益低下と投資増の板挟み。
+                    </td>
+                    <td>
+                        <ul>
+                            <li>不採算ICEモデル・地域の早期撤退</li>
+                            <li>既存車種の共通化による限界利益率向上</li>
+                            <li>バッテリー長期調達契約の締結</li>
+                        </ul>
+                    </td>
+                    <td>
+                        <strong>FCFの創出</strong><br>
+                        投資原資の確保と止血の完了。
+                    </td>
+                </tr>
+                <tr>
+                    <td class="s3-header-col">中期<br><span style="font-size:10px; font-weight:normal;">~2028<br>追随 (Catch-up)</span></td>
+                    <td>
+                        <strong>コスト競争力とラインナップ不足</strong><br>
+                        マス市場向けモデルの不在。
+                    </td>
+                    <td>
+                        <ul>
+                            <li>次世代EV専用プラットフォーム投入</li>
+                            <li>ギガファクトリー稼働による原価低減</li>
+                            <li>OTA収益モデルの実装</li>
+                        </ul>
+                    </td>
+                    <td>
+                        <strong>コストパリティ実現</strong><br>
+                        ICE同等の利益率確保とシェア回復。
+                    </td>
+                </tr>
+                <tr>
+                    <td class="s3-header-col">長期<br><span style="font-size:10px; font-weight:normal;">2030~<br>優位確立</span></td>
+                    <td>
+                        <strong>ハードウェアのコモディティ化</strong><br>
+                        差別化要因の枯渇。
+                    </td>
+                    <td>
+                        <ul>
+                            <li>全固体電池の実用化</li>
+                            <li>自動運転L4/ロボタクシー事業化</li>
+                            <li>エネルギーマネジメントエコシステム</li>
+                        </ul>
+                    </td>
+                    <td>
+                        <strong>持続的収益基盤</strong><br>
+                        高マージンなリカーリング収益の確立。
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ================= SLIDE 4 ================= -->
+    <div class="slide">
+        <div class="header-section">
+            <div class="header-title">4. 結論とアクションプラン</div>
+            <div class="governing-message">
+                全社一丸となった「不退転の変革」を宣言せよ。最初の100日で組織の壁を破壊し、EVシフトへの不可逆的な流れを作る。
+            </div>
+        </div>
+
+        <div class="s4-grid">
+            <!-- Left: Strategy Summary -->
+            <div class="s4-left">
+                <div style="font-size: 14px; color: #aaa; margin-bottom: 10px;">戦略的方向性</div>
+                <h2 style="font-size: 24px; margin-bottom: 20px; line-height: 1.4;">
+                    漸進的な改善ではなく<br>
+                    <span style="color: #fff; border-bottom: 2px solid var(--text-color);">破壊的な創造</span>を選択する
+                </h2>
+                <p style="color: #ccc;">
+                    2030年までに全販売台数の50%以上をEV化し、カーボンニュートラルと高収益体質を両立する。
+                </p>
+            </div>
+
+            <!-- Center: Chevron Separator -->
+            <div class="chevron-separator"></div>
+
+            <!-- Right: Action Plans -->
+            <div class="s4-right">
+                <!-- Action 1 -->
+                <div class="s4-action-box">
+                    <span class="s4-tag">アクションプラン 1 (Day 1 - 100)</span>
+                    <div style="margin-top: 10px;">
+                        <h3>即時着手すべきトップダウン施策</h3>
+                        <ul>
+                            <li><strong>CEO直轄タスクフォース設置:</strong> 権限集中型「EV変革室」の立ち上げ。</li>
+                            <li><strong>アライアンス最終合意:</strong> バッテリー/OSパートナーの選定完了。</li>
+                            <li><strong>構造改革の発表:</strong> 工場再編を含む新中期経営計画の対外公表。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Action 2 -->
+                <div class="s4-action-box">
+                    <span class="s4-tag">アクションプラン 2 (Year 1 - 3)</span>
+                    <div style="margin-top: 10px;">
+                        <h3>構造改革のマイルストーン</h3>
+                        <ul>
+                            <li><strong>人材ポートフォリオ刷新:</strong> ソフトウェアエンジニア1,000名採用とリスキリング。</li>
+                            <li><strong>サプライチェーン再構築:</strong> 鉱山権益確保からリサイクルまでのバリューチェーン構築。</li>
+                            <li><strong>新規事業PoC:</strong> スマートシティ連携の実証実験開始。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
